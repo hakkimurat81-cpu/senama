@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sena'ya 8 Mart Sürprizi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Senama 8 Mart Sürprizi</title>
     <style>
         * {
             margin: 0;
@@ -18,8 +18,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            overflow: hidden;
+            padding: 10px;
+            overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
         }
 
@@ -52,7 +53,7 @@
 
         .big-heart-rain {
             position: absolute;
-            font-size: 80px;
+            font-size: 60px;
             filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.9));
             animation: flyFromFar 3s ease-out forwards;
             white-space: nowrap;
@@ -74,14 +75,14 @@
             }
         }
 
-        /* TEK BİR ÇİÇEK (ortada belirip kaybolacak) */
+        /* TEK BİR ÇİÇEK */
         .single-flower {
             position: fixed;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             z-index: 2500;
-            font-size: 200px;
+            font-size: 150px;
             text-align: center;
             animation: flowerAppearAndDisappear 2s ease-out 3.5s forwards;
             opacity: 0;
@@ -136,6 +137,7 @@
             z-index: 100;
             opacity: 0;
             animation: showContainer 1s ease-out 5.5s forwards;
+            padding: 10px;
         }
 
         @keyframes showContainer {
@@ -151,32 +153,42 @@
         /* Giriş Kartı */
         .intro-card {
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 40px;
+            border-radius: 15px;
+            padding: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             text-align: center;
             cursor: pointer;
             border: 3px solid #ff69b4;
             backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
             .intro-card h1 {
-                font-size: 3em;
+                font-size: 2.2em;
                 color: #764ba2;
-                margin-bottom: 20px;
+                margin-bottom: 10px;
                 text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+                word-wrap: break-word;
             }
 
             .intro-card h2 {
-                font-size: 2.5em;
+                font-size: 1.8em;
                 color: #ff69b4;
-                margin-bottom: 30px;
+                margin-bottom: 15px;
+                word-wrap: break-word;
+                line-height: 1.3;
             }
 
             .intro-card .flowers {
-                font-size: 4em;
-                margin: 20px 0;
+                font-size: 2.5em;
+                margin: 10px 0;
                 animation: floatFlowers 3s infinite;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
             }
 
         @keyframes floatFlowers {
@@ -185,19 +197,28 @@
             }
 
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-5px);
             }
+        }
+
+        .intro-card p {
+            font-size: 1em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+            word-wrap: break-word;
         }
 
         .click-hint {
             background: #ff69b4;
             color: white;
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: 30px;
             display: inline-block;
-            margin-top: 30px;
+            margin-top: 15px;
             animation: bounce 1s infinite;
             cursor: pointer;
+            font-size: 0.9em;
         }
 
         @keyframes bounce {
@@ -206,26 +227,29 @@
             }
 
             50% {
-                transform: translateY(-10px);
+                transform: translateY(-5px);
             }
         }
 
         /* Mektup Kartı */
         .letter-card {
             background: #fff5e6;
-            border-radius: 20px;
-            padding: 40px;
+            border-radius: 15px;
+            padding: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             display: none;
             border: 3px solid #ff99cc;
             position: relative;
             animation: letterAppear 1.5s ease;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
         }
 
         @keyframes letterAppear {
             from {
                 opacity: 0;
-                transform: scale(0.8) rotate(-5deg);
+                transform: scale(0.8) rotate(-2deg);
             }
 
             to {
@@ -236,70 +260,76 @@
 
         .letter-card::before {
             content: "💌";
-            font-size: 4em;
+            font-size: 2.5em;
             position: absolute;
-            top: -30px;
-            left: -20px;
+            top: -15px;
+            left: -10px;
             background: white;
-            width: 80px;
-            height: 80px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transform: rotate(-15deg);
+            transform: rotate(-10deg);
         }
 
         .letter-content h2 {
             color: #d44e8c;
-            font-size: 2.5em;
+            font-size: 1.6em;
             margin-bottom: 10px;
-            border-bottom: 3px solid #ffb6c1;
-            padding-bottom: 10px;
+            border-bottom: 2px solid #ffb6c1;
+            padding-bottom: 8px;
+            word-wrap: break-word;
+            line-height: 1.3;
         }
 
         .letter-content h3 {
             color: #ff69b4;
-            font-size: 1.8em;
-            margin-bottom: 30px;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            word-wrap: break-word;
         }
 
         .letter-content p {
             color: #555;
-            line-height: 1.8;
-            margin-bottom: 20px;
-            font-size: 1.1em;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            word-wrap: break-word;
         }
 
         .letter-content .signature {
-            font-size: 1.5em;
+            font-size: 1.2em;
             color: #764ba2;
             text-align: right;
-            margin-top: 40px;
+            margin-top: 20px;
             font-style: italic;
             border-top: 2px dashed #ffb6c1;
-            padding-top: 20px;
+            padding-top: 12px;
+            word-wrap: break-word;
         }
 
         .music-control {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 10px;
+            right: 10px;
             background: white;
-            padding: 10px 20px;
+            padding: 8px 15px;
             border-radius: 30px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             cursor: pointer;
             z-index: 4000;
             border: 2px solid #ff69b4;
             transition: all 0.3s;
+            font-size: 0.9em;
         }
 
             .music-control:hover {
                 background: #ff69b4;
                 color: white;
-                transform: scale(1.1);
+                transform: scale(1.05);
             }
 
         .floating-hearts {
@@ -314,9 +344,9 @@
 
         .heart {
             position: absolute;
-            font-size: 20px;
-            color: rgba(255, 105, 180, 0.2);
-            animation: float 6s infinite;
+            font-size: 16px;
+            color: rgba(255, 105, 180, 0.15);
+            animation: float 8s infinite;
         }
 
         @keyframes float {
@@ -338,10 +368,11 @@
             left: 50%;
             transform: translateX(-50%);
             color: white;
-            font-size: 1.2em;
+            font-size: 1em;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
             z-index: 3500;
             animation: fadeOut 4s forwards;
+            white-space: nowrap;
         }
 
         @keyframes fadeOut {
@@ -358,18 +389,118 @@
                 display: none;
             }
         }
+
+        /* Mobil için özel düzenlemeler */
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+                align-items: flex-start;
+                padding-top: 10px;
+            }
+
+            .intro-card, .letter-card {
+                padding: 15px;
+            }
+
+                .intro-card h1 {
+                    font-size: 1.8em;
+                }
+
+                .intro-card h2 {
+                    font-size: 1.4em;
+                }
+
+                .intro-card .flowers {
+                    font-size: 2em;
+                }
+
+                .intro-card p {
+                    font-size: 0.9em;
+                }
+
+            .letter-content h2 {
+                font-size: 1.3em;
+            }
+
+            .letter-content h3 {
+                font-size: 1.2em;
+            }
+
+            .letter-content p {
+                font-size: 0.85em;
+                line-height: 1.4;
+            }
+
+            .letter-content .signature {
+                font-size: 1em;
+            }
+
+            .big-heart-rain {
+                font-size: 40px;
+            }
+
+            .single-flower {
+                font-size: 100px;
+            }
+
+            .music-control {
+                padding: 6px 12px;
+                font-size: 0.8em;
+                bottom: 5px;
+                right: 5px;
+            }
+
+            .container {
+                padding: 5px;
+            }
+        }
+
+        /* Çok küçük ekranlar için (iPhone 5/SE gibi) */
+        @media (max-width: 380px) {
+            .intro-card h1 {
+                font-size: 1.5em;
+            }
+
+            .intro-card h2 {
+                font-size: 1.2em;
+            }
+
+            .intro-card .flowers {
+                font-size: 1.5em;
+            }
+
+            .letter-content h2 {
+                font-size: 1.1em;
+            }
+
+            .letter-content h3 {
+                font-size: 1em;
+            }
+
+            .letter-content p {
+                font-size: 0.8em;
+            }
+
+            .letter-card::before {
+                font-size: 2em;
+                width: 40px;
+                height: 40px;
+                top: -12px;
+                left: -8px;
+            }
+        }
     </style>
 </head>
 <body>
     <!-- 100 TANE UZAKTAN GELEN KALP YAĞMURU -->
     <div class="heart-rain" id="heartRain"></div>
 
-    <!-- TEK BİR ÇİÇEK (Belirip kaybolacak) -->
+    <!-- TEK BİR ÇİÇEK -->
     <div class="single-flower" id="singleFlower">
         <div class="flower-bloom">🌹</div>
     </div>
 
-    <!-- Arka planda uçuşan kalpler (az sayıda) -->
+    <!-- Arka planda uçuşan kalpler -->
     <div class="floating-hearts" id="hearts"></div>
 
     <!-- Müzik kontrol butonu -->
@@ -377,17 +508,17 @@
         🎵 Müzik Aç/Kapa
     </div>
 
-    <!-- Ana container (mektup kartı ve giriş kartı) -->
+    <!-- Ana container -->
     <div class="container" id="mainContainer">
         <!-- Giriş Kartı -->
         <div class="intro-card" id="introCard" onclick="openLetter()">
             <div class="flowers">🌸 🌺 🌹 🌷 💐</div>
             <h1>8 MART</h1>
             <h2>DÜNYA KADINLAR GÜNÜN KUTLU OLSUN AŞKIM</h2>
-            <div style="font-size: 2em; margin: 20px 0;">✨</div>
-            <div style="background: #f3e6ff; padding: 20px; border-radius: 15px;">
-                <p style="font-size: 1.5em; color: #764ba2;">Sevgili Senama özel...</p>
-                <p style="font-size: 1.2em; margin-top: 10px;">Bu özel günde senin için hazırladığım mektubu aç bakim</p>
+            <div style="font-size: 1.5em; margin: 10px 0;">✨</div>
+            <div style="background: #f3e6ff; padding: 15px; border-radius: 12px;">
+                <p style="font-size: 1.2em; color: #764ba2;">Sevgili Senama özel...</p>
+                <p style="font-size: 1em; margin-top: 8px;">Bu özel günde senin için hazırladığım mektubu aç bakim</p>
             </div>
             <div class="click-hint">
                 👆 Mektubu açmak için tıkla
@@ -413,7 +544,7 @@
                     Biricik sevgilin 💖MURAT💖 ❤️
                 </div>
 
-                <div style="text-align: center; margin-top: 30px; font-size: 2em; animation: pulse 2s infinite;">
+                <div style="text-align: center; margin-top: 20px; font-size: 1.5em; animation: pulse 2s infinite;">
                     💝 💖 💗
                 </div>
             </div>
@@ -436,28 +567,21 @@
                 const heart = document.createElement('div');
                 heart.className = 'big-heart-rain';
 
-                // Rastgele kalp sembolü
                 heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
 
-                // Rastgele başlangıç pozisyonu (ekranın dışından gelecekler)
                 const startX = (Math.random() * 200 - 100) + 'vw';
                 const startY = (Math.random() * 200 - 100) + 'vh';
-
-                // Rastgele bitiş pozisyonu (ekranın içinde bir yerde)
                 const endX = (Math.random() * 80 + 10) + 'vw';
                 const endY = (Math.random() * 80 + 10) + 'vh';
 
-                // CSS değişkenleri ile pozisyonları ata
                 heart.style.setProperty('--startX', startX);
                 heart.style.setProperty('--startY', startY);
                 heart.style.setProperty('--endX', endX);
                 heart.style.setProperty('--endY', endY);
 
-                // Rastgele gecikme
                 heart.style.animationDelay = Math.random() * 0.5 + 's';
 
-                // Rastgele boyut
-                const size = Math.floor(Math.random() * 60 + 60);
+                const size = Math.floor(Math.random() * 40 + 40); // Mobil için biraz küçülttüm
                 heart.style.fontSize = size + 'px';
 
                 rainContainer.appendChild(heart);
@@ -467,13 +591,13 @@
         // Arka plana uçuşan kalpler ekle
         function createHearts() {
             const heartsContainer = document.getElementById('hearts');
-            for (let i = 0; i < 8; i++) {
+            for (let i = 0; i < 6; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'heart';
                 heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕', '💘'][Math.floor(Math.random() * 6)];
                 heart.style.left = Math.random() * 100 + '%';
-                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
                 heartsContainer.appendChild(heart);
             }
         }
@@ -481,7 +605,7 @@
         // Müzik kontrolü
         const music = document.getElementById('backgroundMusic');
         let isMusicPlaying = false;
-        music.volume = 0.4;
+        music.volume = 0.3;
 
         function startMusic() {
             music.play().then(() => {
@@ -540,48 +664,14 @@
 
         // Sayfa yüklendiğinde
         window.addEventListener('load', function () {
-            createHeartRain(); // 100 kalp oluştur
-            createHearts();    // Arka plan kalpleri
-            startMusic();      // Müziği başlat
+            createHeartRain();
+            createHearts();
+            startMusic();
 
-            // 5.5 saniye sonra container'ı göster (çiçek kaybolduktan sonra)
             setTimeout(() => {
                 document.getElementById('mainContainer').style.opacity = '1';
             }, 5500);
         });
     </script>
-
-    <style>
-        /* Mobil uyumluluk */
-        @media (max-width: 600px) {
-            .intro-card, .letter-card {
-                padding: 20px;
-            }
-
-                .intro-card h1 {
-                    font-size: 2em;
-                }
-
-                .intro-card h2 {
-                    font-size: 1.8em;
-                }
-
-            .letter-content h2 {
-                font-size: 1.8em;
-            }
-
-            .letter-content h3 {
-                font-size: 1.4em;
-            }
-
-            .big-heart-rain {
-                font-size: 50px;
-            }
-
-            .single-flower {
-                font-size: 150px;
-            }
-        }
-    </style>
 </body>
 </html>
